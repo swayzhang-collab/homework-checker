@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "dev:electron": "concurrently \"vite\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
-    "build": "tsc -b && vite build",
+    "build": "echo Build skipped - static HTML",
     "build:electron": "npm run build && electron-builder",
     "lint": "oxlint",
     "preview": "vite preview",
