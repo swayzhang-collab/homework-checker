@@ -1,0 +1,241 @@
+/* 打卡页面样式 */
+.container {
+  padding: 20px 16px 40px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 日期导航 */
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.date-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #e0e0e8;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 16px;
+}
+
+.date-arrow.disabled {
+  opacity: 0.3;
+}
+
+.date-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+}
+
+.weekday {
+  font-size: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.today-tag {
+  font-size: 12px;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* 进度条 */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  background: #e8e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #43e97b, #38f9d7);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: #888;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* 全部完成横幅 */
+.all-done-banner {
+  background: linear-gradient(135deg, #f6d365, #fda085);
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 15px rgba(253, 160, 133, 0.4);
+}
+
+/* 分类 */
+.cat-group {
+  margin-bottom: 20px;
+}
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.cat-icon {
+  font-size: 20px;
+}
+
+.cat-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #555;
+}
+
+.cat-freq {
+  font-size: 11px;
+  color: #999;
+  background: #f0f0f5;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: auto;
+}
+
+/* 任务列表 */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.task-item.done {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.task-item.verified {
+  background: #f0f4ff;
+  border-color: #a5b4fc;
+}
+
+.checkbox {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.checkbox.pending {
+  border: 2.5px solid #d0d0dd;
+  background: #fafafa;
+}
+
+.checkbox.done {
+  background: #22c55e;
+  color: #fff;
+}
+
+.checkbox.verified {
+  background: #6366f1;
+  color: #fff;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+
+.task-desc {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+  display: block;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-icon {
+  font-size: 56px;
+  display: block;
+}
+
+.empty-title {
+  font-size: 18px;
+  color: #555;
+  margin-top: 12px;
+  display: block;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: #999;
+  margin-top: 8px;
+  display: block;
+}
+
+/* 底部提示 */
+.footer-hint {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: #bbb;
+}

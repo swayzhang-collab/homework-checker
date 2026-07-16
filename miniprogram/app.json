@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/checklist/checklist",
+    "pages/review/review",
+    "pages/dashboard/dashboard",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarTitleText": "点点作业打卡",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5fa"
+  },
+  "tabBar": {
+    "color": "#aaa",
+    "selectedColor": "#667eea",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/checklist/checklist",
+        "text": "今日打卡"
+      },
+      {
+        "pagePath": "pages/review/review",
+        "text": "家长审核"
+      },
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "完成情况"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

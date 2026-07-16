@@ -1,0 +1,240 @@
+/* 审核页面样式 */
+.container {
+  padding: 20px 16px 40px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 登录 */
+.login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.login-icon {
+  font-size: 56px;
+  display: block;
+}
+
+.login-title {
+  font-size: 24px;
+  color: #333;
+  margin-top: 12px;
+  display: block;
+}
+
+.login-desc {
+  color: #888;
+  font-size: 14px;
+  margin: 8px 0 28px;
+  display: block;
+}
+
+.pwd-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.pwd-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e8;
+  border-radius: 12px;
+  font-size: 16px;
+  background: #fff;
+}
+
+.login-btn {
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* 审核头部 */
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+}
+
+.review-date-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.date-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #e0e0e8;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 16px;
+}
+
+.date-arrow.disabled {
+  opacity: 0.3;
+}
+
+.review-date {
+  font-size: 14px;
+  color: #888;
+  font-weight: 500;
+}
+
+/* 统计 */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 12px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stat-num {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.stat-num.green { color: #22c55e; }
+.stat-num.orange { color: #f59e0b; }
+.stat-num.purple { color: #6366f1; }
+
+.stat-label {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-icon {
+  font-size: 56px;
+  display: block;
+}
+
+.empty-title {
+  font-size: 18px;
+  color: #555;
+  margin-top: 12px;
+  display: block;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: #999;
+  margin-top: 8px;
+  display: block;
+}
+
+/* 审核区域 */
+.review-section {
+  margin-bottom: 18px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.section-title {
+  font-size: 15px;
+  color: #555;
+  font-weight: 600;
+}
+
+.verify-all-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.review-item.done {
+  border-left: 4px solid #22c55e;
+}
+
+.review-item.verified {
+  border-left: 4px solid #6366f1;
+  background: #f8f9ff;
+}
+
+.review-item.pending {
+  border-left: 4px solid #f59e0b;
+  opacity: 0.7;
+}
+
+.review-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.review-time {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.pending-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #fef3c7;
+  color: #d97706;
+  font-weight: 600;
+}

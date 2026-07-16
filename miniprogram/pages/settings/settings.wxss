@@ -1,0 +1,77 @@
+/* 设置页面样式 */
+.container {
+  padding: 20px 16px 40px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-desc {
+  font-size: 13px;
+  color: #999;
+  display: block;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.about-text {
+  white-space: pre-line;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.form-input {
+  padding: 11px 14px;
+  border: 2px solid #e0e0e8;
+  border-radius: 12px;
+  font-size: 15px;
+  background: #fff;
+}
+
+.btn {
+  padding: 11px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  align-self: flex-start;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+.btn-danger {
+  background: #fff;
+  color: #ef4444;
+  border: 2px solid #fecaca;
+}

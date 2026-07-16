@@ -1,0 +1,371 @@
+/* Dashboard 页面样式 */
+.container {
+  padding: 20px 16px 40px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dash-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+}
+
+.view-tabs {
+  display: flex;
+  gap: 4px;
+  background: #f0f0f5;
+  padding: 3px;
+  border-radius: 12px;
+}
+
+.tab {
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+}
+
+.tab.active {
+  background: #fff;
+  color: #667eea;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* 统计卡片 */
+.overview-cards {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ov-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ov-value {
+  font-size: 26px;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ov-value.green { color: #22c55e; }
+.ov-value.blue { color: #3b82f6; }
+.ov-value.purple { color: #8b5cf6; }
+.ov-value.orange { color: #f59e0b; }
+
+.ov-label {
+  font-size: 12px;
+  color: #999;
+}
+
+/* 图表区域 */
+.chart-section {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.chart-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 180px;
+  padding: 0 4px;
+  border-bottom: 2px solid #e0e0e8;
+  overflow-x: auto;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bar-stack {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 5px 5px 0 0;
+  overflow: hidden;
+}
+
+.bar-done {
+  background: #22c55e;
+}
+
+.bar-undone {
+  background: #f59e0b;
+}
+
+.bar-label {
+  font-size: 10px;
+  color: #888;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60px;
+  text-align: center;
+}
+
+.legend-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #555;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* 状态分布 */
+.status-dist {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 16px 0;
+}
+
+.dist-item {
+  text-align: center;
+}
+
+.dist-num {
+  font-size: 36px;
+  font-weight: 800;
+  display: block;
+}
+
+.dist-num.green { color: #22c55e; }
+.dist-num.purple { color: #6366f1; }
+.dist-num.orange { color: #f59e0b; }
+
+.dist-label {
+  font-size: 13px;
+  color: #999;
+}
+
+/* 周报 */
+.week-bar-row {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.week-done {
+  width: 14px;
+  background: #22c55e;
+  border-radius: 4px 4px 0 0;
+}
+
+.week-verified {
+  width: 14px;
+  background: #6366f1;
+  border-radius: 4px 4px 0 0;
+}
+
+/* 趋势 */
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 160px;
+  padding: 0 4px;
+  border-bottom: 2px solid #e0e0e8;
+  overflow-x: auto;
+}
+
+.trend-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.trend-val {
+  font-size: 10px;
+  color: #888;
+  font-weight: 600;
+}
+
+.trend-bar {
+  width: 70%;
+  background: linear-gradient(180deg, #667eea, #a5b4fc);
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+}
+
+.trend-date {
+  font-size: 9px;
+  color: #aaa;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* 最近记录 */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recent-date {
+  font-size: 12px;
+  color: #888;
+  width: 80px;
+  font-weight: 500;
+}
+
+.recent-bar-container {
+  flex: 1;
+}
+
+.recent-bar {
+  height: 8px;
+  background: #f0f0f5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.recent-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #43e97b, #38f9d7);
+  border-radius: 8px;
+}
+
+.recent-text {
+  font-size: 12px;
+  color: #555;
+  font-weight: 600;
+  width: 30px;
+  text-align: right;
+}
+
+.recent-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.recent-badge.verified {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+/* 一次性任务 */
+.one-time-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ot-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.ot-item.done {
+  border-left: 4px solid #22c55e;
+}
+
+.ot-item.verified {
+  border-left: 4px solid #6366f1;
+  background: #f8f9ff;
+}
+
+.ot-item.pending {
+  border-left: 4px solid #f59e0b;
+  opacity: 0.7;
+}
+
+.ot-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.ot-cat {
+  font-size: 11px;
+  color: #999;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-icon {
+  font-size: 56px;
+  display: block;
+}
+
+.empty-title {
+  font-size: 18px;
+  color: #555;
+  margin-top: 12px;
+  display: block;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: #999;
+  margin-top: 8px;
+  display: block;
+}

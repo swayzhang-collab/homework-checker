@@ -1,0 +1,163 @@
+<!-- 完成情况页面 -->
+<view class="container">
+  <block wx:if="{{hasData}}">
+    <view class="dash-header">
+      <text class="dash-title">作业完成情况</text>
+      <view class="view-tabs">
+        <view class="tab {{view === 'overview' ? 'active' : ''}}" data-view="overview" bindtap="switchView">总览</view>
+        <view class="tab {{view === 'weekly' ? 'active' : ''}}" data-view="weekly" bindtap="switchView">周报</view>
+        <view class="tab {{view === 'trend' ? 'active' : ''}}" data-view="trend" bindtap="switchView">趋势</view>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="overview-cards">
+      <view class="ov-card">
+        <text class="ov-value green">{{compRate}}%</text>
+        <text class="ov-label">完成率</text>
+      </view>
+      <view class="ov-card">
+        <text class="ov-value blue">{{verifRate}}%</text>
+        <text class="ov-label">审核率</text>
+      </view>
+      <view class="ov-card">
+        <text class="ov-value purple">{{verified}}</text>
+        <text class="ov-label">已审核</text>
+      </view>
+      <view class="ov-card">
+        <text class="ov-value orange">{{recordDays}}</text>
+        <text class="ov-label">记录天数</text>
+      </view>
+    </view>
+
+    <!-- 总览视图 -->
+    <block wx:if="{{view === 'overview'}}">
+      <view class="chart-section">
+        <text class="chart-title">各科目完成情况</text>
+        <view class="bar-chart">
+          <view wx:for="{{catBars}}" wx:key="name" class="bar-col" style="min-width:36px">
+            <view class="bar-stack" style="height: {{item.stackH}}px">
+              <view class="bar-done" style="height: {{item.doneH}}px"></view>
+              <view class="bar-undone" style="height: {{item.undH}}px"></view>
+            </view>
+            <text class="bar-label">{{item.shortName}}</text>
+          </view>
+        </view>
+        <view class="legend-row">
+          <view class="legend-item">
+            <view class="legend-dot" style="background:#22c55e"></view>
+            <text>已完成</text>
+          </view>
+          <view class="legend-item">
+            <view class="legend-dot" style="background:#f59e0b"></view>
+            <text>未完成</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="chart-section">
+        <text class="chart-title">任务状态分布</text>
+        <view class="status-dist">
+          <view class="dist-item">
+            <text class="dist-num purple">{{verified}}</text>
+            <text class="dist-label">已审核</text>
+          </view>
+          <view class="dist-item">
+            <text class="dist-num green">{{doneOnly}}</text>
+            <text class="dist-label">已完成</text>
+          </view>
+          <view class="dist-item">
+            <text class="dist-num orange">{{pending}}</text>
+            <text class="dist-label">未完成</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 周报视图 -->
+    <block wx:if="{{view === 'weekly'}}">
+      <view class="chart-section">
+        <text class="chart-title">每周完成统计</text>
+        <view class="bar-chart">
+          <view wx:for="{{weekBars}}" wx:key="wk" class="bar-col" style="min-width:44px">
+            <view class="week-bar-row" style="height: {{item.maxH}}px">
+              <view class="week-done" style="height: {{item.doneH}}px"></view>
+              <view class="week-verified" style="height: {{item.verH}}px"></view>
+            </view>
+            <text class="bar-label">{{item.label}}</text>
+          </view>
+        </view>
+        <view class="legend-row">
+          <view class="legend-item">
+            <view class="legend-dot" style="background:#22c55e"></view>
+            <text>已完成</text>
+          </view>
+          <view class="legend-item">
+            <view class="legend-dot" style="background:#6366f1"></view>
+            <text>已审核</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 趋势视图 -->
+    <block wx:if="{{view === 'trend'}}">
+      <view class="chart-section">
+        <text class="chart-title">每日完成趋势</text>
+        <view class="trend-chart">
+          <view wx:for="{{trendBars}}" wx:key="date" class="trend-col" style="min-width:30px">
+            <text class="trend-val">{{item.rate}}%</text>
+            <view class="trend-bar" style="height: {{item.barH}}px"></view>
+            <text class="trend-date">{{item.dateLabel}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 最近记录 -->
+    <view class="chart-section">
+      <text class="chart-title">最近完成记录</text>
+      <view class="recent-list">
+        <view wx:for="{{recentRecords}}" wx:key="date" class="recent-row">
+          <text class="recent-date">{{item.date}}</text>
+          <view class="recent-bar-container">
+            <view class="recent-bar">
+              <view class="recent-bar-fill" style="width: {{item.percent}}%"></view>
+            </view>
+          </view>
+          <text class="recent-text">{{item.done}}/{{item.total}}</text>
+          <text wx:if="{{item.allVerified}}" class="recent-badge verified">已审核</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 一次性/持续任务 -->
+    <view class="chart-section">
+      <text class="chart-title">📋 一次性/持续任务清单</text>
+      <view class="one-time-list">
+        <view
+          wx:for="{{oneTimeTasks}}"
+          wx:key="id"
+          class="ot-item {{item.status}}"
+          data-id="{{item.id}}"
+          data-status="{{item.status}}"
+          bindtap="toggleOneTime"
+        >
+          <text class="ot-name">{{item.name}}</text>
+          <text class="ot-cat">{{item.category}}</text>
+          <text wx:if="{{item.status === 'pending'}}" class="badge badge-pending">未开始</text>
+          <text wx:elif="{{item.status === 'done'}}" class="badge badge-done">进行中</text>
+          <text wx:else class="badge badge-verified">已完成</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="empty-state">
+      <text class="empty-icon">📊</text>
+      <text class="empty-title">暂无完成记录</text>
+      <text class="empty-desc">开始打卡后这里会显示数据分析</text>
+    </view>
+  </block>
+</view>

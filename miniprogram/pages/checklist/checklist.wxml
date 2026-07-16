@@ -1,0 +1,68 @@
+<!-- 今日打卡页面 -->
+<view class="container">
+  <view class="date-nav">
+    <view class="date-arrow {{canPrev ? '' : 'disabled'}}" bindtap="goPrev">◀</view>
+    <view class="date-info">
+      <text class="date-text">{{dateText}}</text>
+      <text class="weekday">{{weekdayText}}</text>
+      <text wx:if="{{isToday}}" class="today-tag">今天</text>
+    </view>
+    <view class="date-arrow {{canNext ? '' : 'disabled'}}" bindtap="goNext">▶</view>
+  </view>
+
+  <view class="progress-row">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+    <text class="progress-text">{{doneCount}}/{{totalCount}} 已完成</text>
+  </view>
+
+  <view wx:if="{{allDone}}" class="all-done-banner">
+    🎉 太棒了！今天所有作业都完成啦！等待家长审核中...
+  </view>
+
+  <view wx:for="{{groupedTasks}}" wx:key="category" class="cat-group">
+    <view class="cat-header">
+      <text class="cat-icon">{{item.icon}}</text>
+      <text class="cat-name">{{item.category}}</text>
+      <text class="cat-freq">{{item.freq}}</text>
+    </view>
+    <view class="task-list">
+      <view
+        wx:for="{{item.tasks}}"
+        wx:key="taskId"
+        wx:for-item="task"
+        class="task-item {{task.status}}"
+        data-taskid="{{task.taskId}}"
+        data-status="{{task.status}}"
+        bindtap="toggleTask"
+      >
+        <view class="checkbox {{task.status}}">
+          <text wx:if="{{task.status === 'done'}}">✓</text>
+          <text wx:elif="{{task.status === 'verified'}}">✓✓</text>
+        </view>
+        <view class="task-info">
+          <text class="task-name">{{task.name}}</text>
+          <text wx:if="{{task.desc}}" class="task-desc">{{task.desc}}</text>
+        </view>
+        <text wx:if="{{task.status === 'pending'}}" class="badge badge-pending">待完成</text>
+        <text wx:elif="{{task.status === 'done'}}" class="badge badge-done">已完成</text>
+        <text wx:else class="badge badge-verified">已审核</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{tasks.length === 0 && !outOfRange}}" class="empty-state">
+    <text class="empty-icon">🎉</text>
+    <text class="empty-title">{{dateText}} 没有作业</text>
+    <text class="empty-desc">休息一下，或者查看其他日期的作业~</text>
+  </view>
+
+  <view wx:if="{{outOfRange}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-title">今天没有作业计划</text>
+    <text class="empty-desc">作业计划日期范围：7月9日 ~ 8月25日</text>
+  </view>
+
+  <view class="footer-hint">💡 点击任务即可切换完成状态 | 已审核的任务无法修改</view>
+</view>

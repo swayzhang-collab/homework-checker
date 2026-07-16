@@ -1,0 +1,95 @@
+<!-- 家长审核页面 -->
+<view class="container">
+  <!-- 未登录 -->
+  <block wx:if="{{!auth}}">
+    <view class="login-card">
+      <text class="login-icon">🔐</text>
+      <text class="login-title">家长审核</text>
+      <text class="login-desc">请输入家长密码以查看作业完成情况</text>
+      <view class="pwd-row">
+        <input
+          class="pwd-input"
+          type="password"
+          placeholder="请输入密码"
+          value="{{password}}"
+          bindinput="onPwdInput"
+          bindconfirm="doLogin"
+        />
+        <button class="btn btn-primary login-btn" bindtap="doLogin">验证</button>
+      </view>
+      <text wx:if="{{errorMsg}}" class="error-msg">{{errorMsg}}</text>
+    </view>
+  </block>
+
+  <!-- 已登录 -->
+  <block wx:else>
+    <view class="review-header">
+      <text class="review-title">家长审核</text>
+      <view class="review-date-nav">
+        <view class="date-arrow {{canPrev ? '' : 'disabled'}}" bindtap="goPrev">◀</view>
+        <text class="review-date">{{dateText}} {{weekdayText}}</text>
+        <view class="date-arrow {{canNext ? '' : 'disabled'}}" bindtap="goNext">▶</view>
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="stats-row">
+      <view class="stat-card">
+        <text class="stat-num green">{{doneCount}}</text>
+        <text class="stat-label">已完成</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num orange">{{pendingCount}}</text>
+        <text class="stat-label">未完成</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num purple">{{verifiedCount}}</text>
+        <text class="stat-label">已审核</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <block wx:if="{{noRecords}}">
+      <view class="empty-state">
+        <text class="empty-icon">📭</text>
+        <text class="empty-title">暂无完成记录</text>
+        <text class="empty-desc">点点还没有完成任何作业哦~</text>
+      </view>
+    </block>
+
+    <!-- 已完成待审核 -->
+    <view wx:if="{{doneTasks.length > 0}}" class="review-section">
+      <view class="section-header">
+        <text class="section-title">✅ 已完成待审核</text>
+        <button wx:if="{{doneTasks.length > 0}}" class="btn btn-success verify-all-btn" bindtap="verifyAll">一键审核全部</button>
+      </view>
+      <view class="review-list">
+        <view wx:for="{{doneTasks}}" wx:key="taskId" class="review-item done">
+          <text class="review-name">{{item.name}}</text>
+          <text class="review-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 已审核通过 -->
+    <view wx:if="{{verifiedTasks.length > 0}}" class="review-section">
+      <text class="section-title">🔵 已审核通过</text>
+      <view class="review-list">
+        <view wx:for="{{verifiedTasks}}" wx:key="taskId" class="review-item verified">
+          <text class="review-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 尚未完成 -->
+    <view wx:if="{{pendingTasks.length > 0}}" class="review-section">
+      <text class="section-title">⏳ 尚未完成</text>
+      <view class="review-list">
+        <view wx:for="{{pendingTasks}}" wx:key="taskId" class="review-item pending">
+          <text class="review-name">{{item.name}}</text>
+          <text class="pending-tag">未完成</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
