@@ -1,0 +1,182 @@
+/* ========== Dashboard Page ========== */
+.dashboard-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+  min-height: 100vh;
+}
+
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dash-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+/* View Tabs */
+.view-tabs {
+  display: flex;
+  gap: 6px;
+  background: #f0f0f5;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.tab-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background: #fff;
+  color: #667eea;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tab-btn:hover:not(.active) {
+  color: #555;
+}
+
+/* Overview Cards */
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.overview-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card-value {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.card-value.green { color: #22c55e; }
+.card-value.blue { color: #3b82f6; }
+.card-value.purple { color: #8b5cf6; }
+.card-value.orange { color: #f59e0b; }
+
+.card-label {
+  font-size: 13px;
+  color: #999;
+}
+
+/* Chart Section */
+.chart-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.chart-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #444;
+  margin: 0 0 16px;
+}
+
+.chart-container {
+  width: 100%;
+}
+
+/* Recent Records */
+.recent-records {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.record-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.record-date {
+  font-size: 13px;
+  color: #888;
+  width: 85px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.record-bar-container {
+  flex: 1;
+}
+
+.record-bar {
+  height: 8px;
+  background: #f0f0f5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.record-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #43e97b, #38f9d7);
+  border-radius: 8px;
+  transition: width 0.3s;
+}
+
+.record-text {
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+  width: 35px;
+  text-align: right;
+}
+
+.record-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.record-badge.verified {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .overview-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-value {
+    font-size: 26px;
+  }
+
+  .dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

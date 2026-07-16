@@ -1,0 +1,285 @@
+/* ========== Parent Review Page ========== */
+.parent-review-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  min-height: 100vh;
+}
+
+/* Login */
+.login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.login-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.login-card h2 {
+  font-size: 24px;
+  color: #333;
+  margin: 0 0 8px;
+}
+
+.login-hint {
+  color: #888;
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.password-input-group {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.password-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e8;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.password-input:focus {
+  border-color: #667eea;
+}
+
+.login-btn {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* No Data */
+.no-data {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.no-data-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+}
+
+.no-data h3 {
+  color: #555;
+  margin: 0 0 8px;
+}
+
+.no-data p {
+  color: #999;
+  margin: 0;
+}
+
+/* Review Header */
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.review-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.review-date {
+  font-size: 14px;
+  color: #888;
+  font-weight: 500;
+}
+
+/* Success Message */
+.success-msg {
+  background: #dcfce7;
+  color: #16a34a;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 16px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stats */
+.review-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 12px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stat-num {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.done-card .stat-num { color: #22c55e; }
+.pending-card .stat-num { color: #f59e0b; }
+.verified-card .stat-num { color: #6366f1; }
+
+/* Review Section */
+.review-section {
+  margin-bottom: 20px;
+}
+
+.review-section h3 {
+  font-size: 16px;
+  color: #555;
+  margin: 0 0 10px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-header h3 {
+  margin: 0;
+}
+
+.verify-all-btn {
+  padding: 8px 18px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.verify-all-btn:hover {
+  opacity: 0.9;
+}
+
+/* Task Review List */
+.task-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.review-item.done {
+  border-left: 4px solid #22c55e;
+}
+
+.review-item.verified {
+  border-left: 4px solid #6366f1;
+  background: #f8f9ff;
+}
+
+.review-item.pending {
+  border-left: 4px solid #f59e0b;
+  opacity: 0.7;
+}
+
+.review-category {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #f0f0f5;
+  color: #666;
+  white-space: nowrap;
+}
+
+.review-name {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.review-time {
+  font-size: 13px;
+  color: #aaa;
+  white-space: nowrap;
+}
+
+.review-status-tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #fef3c7;
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .review-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stat-num {
+    font-size: 26px;
+  }
+
+  .stat-card {
+    padding: 14px 8px;
+  }
+}
